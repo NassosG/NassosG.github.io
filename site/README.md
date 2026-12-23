@@ -43,5 +43,6 @@ Papers are in English only. Thoughts posts can have translations (see above).
 ```sh
 npm install
 npm run dev      # http://localhost:4321
+npm run check    # finds type errors
 npm run build    # outputs to dist/
 ```
