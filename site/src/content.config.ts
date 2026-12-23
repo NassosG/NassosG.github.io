@@ -15,7 +15,7 @@ const publications = defineCollection({
     volume: z.string().optional(),
     pages: z.string().optional(),
     pdf: z.string().optional(),
-    url: z.string().url().optional(),
+    url: z.url().optional(),
     draft: z.boolean().default(false),
   }),
 });
