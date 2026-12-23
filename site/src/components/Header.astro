@@ -16,7 +16,7 @@ const items = navKeys
 <header class="wrap">
   <a class="name" href={localize('/', lang)}>{profile[lang].name}</a>
   <div class="bar">
-    <nav aria-label="Main">
+    <nav aria-label={t(lang).mainNav}>
       {
         items.map((item) => (
           <a href={localize(item.path, lang)} aria-current={base.startsWith(item.path) ? 'page' : undefined}>
