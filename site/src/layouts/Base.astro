@@ -12,11 +12,13 @@ interface Props {
   available?: Lang[];
   /** Keep the page out of search results, and give it no canonical address. */
   noindex?: boolean;
+  /** Set on posts: link previews then show an article with its date. */
+  published?: Date;
 }
 
 const lang = getLang(Astro.url);
 const me = profile[lang];
-const { title, description = me.description, available, noindex = false } = Astro.props;
+const { title, description = me.description, available, noindex = false, published } = Astro.props;
 const pageTitle = title ? `${title} · ${me.name}` : `${me.name} · ${t(lang).homeTitle}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
@@ -54,7 +56,8 @@ const personLd = {
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="Thoughts" href="/rss.xml" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
     <meta property="og:locale" content={langMeta[lang].og} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />

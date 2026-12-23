@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { site, profile } from '../data/site';
 import { formatDate, localize, type Lang } from '../i18n';
 import type { Thought } from '../lib/thoughts';
 
@@ -12,10 +13,21 @@ interface Props {
 const { post, available } = Astro.props;
 const { entry, lang } = post;
 const { Content } = await render(entry);
+const postLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: entry.data.title,
+  description: entry.data.description,
+  datePublished: entry.data.date.toISOString(),
+  inLanguage: lang,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  author: { '@type': 'Person', name: profile[lang].name, url: site.url },
+};
 const back = { en: '← All thoughts', el: '← Όλες οι σκέψεις', de: '← Alle Gedanken' }[lang];
 ---
 
-<Base title={entry.data.title} description={entry.data.description} available={available}>
+<Base title={entry.data.title} description={entry.data.description} available={available} published={entry.data.date}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(postLd).replace(/</g, '\\u003c')} />
   <article>
     <h1>{entry.data.title}</h1>
     <p class="muted"><time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date, lang)}</time></p>
