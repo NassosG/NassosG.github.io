@@ -42,6 +42,7 @@ export function switchTo(url: URL, lang: Lang, available?: Lang[]): string {
 const ui = {
   en: {
     nav: { research: 'Research', experience: 'Experience', thoughts: 'Thoughts', speaking: 'Speaking', contact: 'Contact' },
+    mainNav: 'Main',
     langSwitch: 'Language',
     skip: 'Skip to content',
     email: 'Email',
@@ -51,6 +52,7 @@ const ui = {
   },
   el: {
     nav: { research: 'Έρευνα', experience: 'Εμπειρία', thoughts: 'Σκέψεις', speaking: 'Ομιλίες', contact: 'Επικοινωνία' },
+    mainNav: 'Κύριο μενού',
     langSwitch: 'Γλώσσα',
     skip: 'Μετάβαση στο περιεχόμενο',
     email: 'Email',
@@ -60,6 +62,7 @@ const ui = {
   },
   de: {
     nav: { research: 'Forschung', experience: 'Werdegang', thoughts: 'Gedanken', speaking: 'Vorträge', contact: 'Kontakt' },
+    mainNav: 'Hauptmenü',
     langSwitch: 'Sprache',
     skip: 'Zum Inhalt springen',
     email: 'E-Mail',
